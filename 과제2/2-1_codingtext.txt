@@ -1,0 +1,12 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int solution(int n, int k) 
+{
+    int nCost = 12000 * n;
+    int kCost = 2000 * k - 2000 * (n/10);
+    kCost = (kCost < 0)? 0 : kCost;
+    return nCost+kCost;
+}

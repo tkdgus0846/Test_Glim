@@ -1,0 +1,26 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+vector<int> solution(vector<int> arr, vector<bool> flag) 
+{
+    vector<int> answer;
+    
+    for (int i = 0; i < arr.size(); ++i) 
+    {
+        if (flag[i]) 
+        {
+            // arr[i]를 arr[i] * 2 번 추가
+            for (int j = 0; j < arr[i] * 2; ++j) 
+                answer.push_back(arr[i]);
+        } 
+        else 
+        {
+            // 마지막 arr[i]개 제거
+            for (int j = 0; j < arr[i]; ++j)
+                answer.pop_back();
+        }
+    }
+    return answer;
+}

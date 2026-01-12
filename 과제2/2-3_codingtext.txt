@@ -1,0 +1,20 @@
+#include <string>
+#include <vector>
+using namespace std;
+
+int solution(vector<vector<int>> dots) 
+{
+    int minX = dots[0][0], maxX = dots[0][0];
+    int minY = dots[0][1], maxY = dots[0][1];
+    
+    // 최소, 최대를 찾아서 변의 길이 구함
+    for (vector<int>& row : dots)
+    {
+        minX = min(minX, row[0]);
+        maxX = max(maxX, row[0]);
+        minY = min(minY, row[1]);
+        maxY = max(maxY, row[1]);
+    }
+    
+    return (maxX - minX) * (maxY - minY);
+}
