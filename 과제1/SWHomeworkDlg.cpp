@@ -18,6 +18,7 @@ CSWHomeworkDlg::CSWHomeworkDlg(CWnd* pParent /*=nullptr*/)
 {
 	m_hIcon = AfxGetApp()->LoadIcon(IDR_MAINFRAME);
 
+	// 최소,최대치의 절반을 디폴트 값으로 설정
 	m_iClickPointRadius = (m_clickPointRadiusMinMax.first + m_clickPointRadiusMinMax.second) / 2;
 	m_iCircumCircleThickness = (m_circumCircleThicknessMinMax.first + m_circumCircleThicknessMinMax.second) / 2;
 }
@@ -117,6 +118,7 @@ HCURSOR CSWHomeworkDlg::OnQueryDragIcon()
 
 void CSWHomeworkDlg::OnDestroy()
 {
+	// 종료 시, 쓰레드도 종료되게
 	StopRandomThread();
 	CDialogEx::OnDestroy();
 }
@@ -242,6 +244,7 @@ CircumcircleResult CSWHomeworkDlg::ComputeCircumcircle()
 
 void CSWHomeworkDlg::SetCircumCircleState(bool bNewState)
 {
+	// 상태가 변경될때만 에딧컨트롤 업데이트
 	if (m_bCircumCircleValid == true && bNewState == false)
 		SetDlgItemText(IDC_EDIT_STATUS, _T("INVALID"));
 	else if (m_bCircumCircleValid == true && bNewState == true)
